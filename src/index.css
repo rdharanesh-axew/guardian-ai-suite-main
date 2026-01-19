@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core dark theme - command center aesthetic */
+    --background: 220 20% 4%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 18% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 20% 6%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Electric cyan - primary action color */
+    --primary: 190 95% 50%;
+    --primary-foreground: 220 20% 4%;
+
+    /* Muted steel blue */
+    --secondary: 215 20% 16%;
+    --secondary-foreground: 210 30% 80%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Subtle accent */
+    --accent: 200 80% 25%;
+    --accent-foreground: 190 95% 80%;
+
+    /* Warning amber */
+    --warning: 38 95% 55%;
+    --warning-foreground: 220 20% 4%;
+
+    /* Alert red */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Success green */
+    --success: 145 70% 45%;
+    --success-foreground: 220 20% 4%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 15%;
+    --ring: 190 95% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom properties for the system */
+    --glow-primary: 0 0 20px hsl(190 95% 50% / 0.4);
+    --glow-warning: 0 0 20px hsl(38 95% 55% / 0.4);
+    --glow-destructive: 0 0 20px hsl(0 85% 55% / 0.4);
+    --glow-success: 0 0 20px hsl(145 70% 45% / 0.4);
+
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 6%) 0%, hsl(220 20% 4%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220 18% 10%) 0%, hsl(220 18% 6%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(190 95% 50%) 0%, hsl(200 90% 40%) 100%);
+    --gradient-alert: linear-gradient(135deg, hsl(0 85% 55%) 0%, hsl(20 90% 45%) 100%);
+
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 210 30% 80%;
+    --sidebar-primary: 190 95% 50%;
+    --sidebar-primary-foreground: 220 20% 4%;
+    --sidebar-accent: 200 80% 25%;
+    --sidebar-accent-foreground: 190 95% 80%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 190 95% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 4%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-lg;
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-warning {
+    box-shadow: var(--glow-warning);
+  }
+
+  .glow-destructive {
+    box-shadow: var(--glow-destructive);
+  }
+
+  .glow-success {
+    box-shadow: var(--glow-success);
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(190 95% 50% / 0.1) 50%,
+      transparent 100%
+    );
+    animation: scan 3s linear infinite;
+  }
+
+  .grid-overlay {
+    background-image: 
+      linear-gradient(hsl(190 95% 50% / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(190 95% 50% / 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  .blink {
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  .detection-box {
+    @apply border-2 border-primary rounded absolute;
+    box-shadow: var(--glow-primary), inset 0 0 20px hsl(190 95% 50% / 0.1);
+  }
+
+  .alert-box {
+    @apply border-2 border-destructive rounded absolute;
+    box-shadow: var(--glow-destructive), inset 0 0 20px hsl(0 85% 55% / 0.1);
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-alert {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-alert);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
